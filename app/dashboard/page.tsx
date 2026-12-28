@@ -1,0 +1,17 @@
+import Link from "next/link";
+import { Album, ArrowRight, Globe2, Upload } from "lucide-react";
+import { Card, PageHeading, StatCard } from "@/components/dashboard/dashboard-ui";
+
+const releases = [["Himalayan Echoes", "Single", "92.8K", "Live"], ["Midnight in Kathmandu", "EP · 5 tracks", "61.4K", "Live"], ["Above the Clouds", "Single", "—", "Review"]];
+
+export default function DashboardPage() {
+  return <>
+    <PageHeading eyebrow="Thursday, September 24" title="Good evening, Annapurna." description="Here’s how your music is moving today." action={<Link href="/dashboard/music/upload" className="flex h-12 w-fit items-center gap-2 rounded-full border border-white/15 px-5 text-sm hover:bg-white hover:text-black"><Upload className="size-4" /> Upload music</Link>} />
+    <div className="mt-9 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"><StatCard label="Total streams" value="1.28M" note="↑ 18.4% this month" /><StatCard label="Listeners" value="86.4K" note="↑ 12.1% this month" /><StatCard label="Estimated royalties" value="$4,820" note="↑ 9.6% this month" /><StatCard label="Countries reached" value="74" note="6 new markets" /></div>
+    <div className="mt-4 grid gap-4 xl:grid-cols-[1.5fr_.7fr]">
+      <Card className="p-6"><div className="flex justify-between"><div><h2 className="text-lg">Streams</h2><p className="text-sm text-white/35">Last 30 days</p></div><b className="text-2xl font-normal">184,290</b></div><div className="mt-8 flex h-56 items-end gap-2">{[34,42,38,55,48,62,58,72,66,78,71,86,82,96,88,100,94,112,105,128,118,139,126,150].map((height,index)=><span key={index} className="flex-1 rounded-t bg-[#DD9B3F] opacity-70" style={{height:`${height}px`}} />)}</div></Card>
+      <Card className="p-6"><div className="flex items-center gap-3"><Globe2 className="size-5 text-[#DD9B3F]" /><h2 className="text-lg">Top markets</h2></div><div className="mt-7 space-y-5">{[["Nepal","31%"],["India","24%"],["United States","18%"],["United Kingdom","9%"]].map(([name,value])=><div key={name}><div className="mb-2 flex justify-between text-sm"><span className="text-white/55">{name}</span><span>{value}</span></div><div className="h-1 rounded bg-white/10"><div className="h-full rounded bg-[#DD9B3F]" style={{width:value}} /></div></div>)}</div></Card>
+    </div>
+    <Card className="mt-4 overflow-hidden"><div className="flex items-center justify-between border-b border-white/10 p-6"><div><h2 className="text-lg">Recent releases</h2><p className="text-sm text-white/35">Delivery and performance</p></div><Link href="/dashboard/music" className="flex items-center gap-2 text-sm text-white/45 hover:text-white">View all <ArrowRight className="size-4" /></Link></div>{releases.map(([title,type,streams,status])=><div key={title} className="grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-white/10 p-4 last:border-0 sm:grid-cols-[auto_1fr_1fr_auto] sm:px-6"><span className="flex size-12 items-center justify-center rounded-lg bg-[#DD9B3F]/15"><Album className="size-5 text-[#DD9B3F]" /></span><div><b className="block text-sm font-medium">{title}</b><span className="text-xs text-white/35">{type}</span></div><span className="hidden text-sm text-white/40 sm:block">{streams} streams</span><span className={`rounded-full px-3 py-1 text-xs ${status === "Live" ? "bg-emerald-400/10 text-emerald-300" : "bg-[#DD9B3F]/10 text-[#DD9B3F]"}`}>{status}</span></div>)}</Card>
+  </>;
+}
