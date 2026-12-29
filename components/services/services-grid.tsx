@@ -1,21 +1,5 @@
-/**
- * services/services-grid.tsx
- *
- * Comprehensive bento grid of all 8K Everest services:
- * - Label Services
- * - Music Publishing Administration
- * - Sync Licensing & Brand Partnerships
- * - Marketing & DSP Playlist Pitching
- * - YouTube MCN & Content ID Protection
- * - Physical & Vinyl Distribution
- */
-
-import { Music, Radio, Film, TrendingUp, ShieldCheck, Disc } from "lucide-react";
-import { SectionLabel } from "@/components/shared/section-label";
-
 const services = [
   {
-    icon: Music,
     title: "Full-Suite Label Services",
     badge: "Premier",
     description:
@@ -27,7 +11,6 @@ const services = [
     ],
   },
   {
-    icon: Radio,
     title: "Global Digital Distribution",
     badge: "Core",
     description:
@@ -39,7 +22,6 @@ const services = [
     ],
   },
   {
-    icon: Film,
     title: "Sync Licensing & Placements",
     badge: "Growth",
     description:
@@ -51,7 +33,6 @@ const services = [
     ],
   },
   {
-    icon: TrendingUp,
     title: "Marketing & Playlist Strategy",
     badge: "Visibility",
     description:
@@ -63,7 +44,6 @@ const services = [
     ],
   },
   {
-    icon: ShieldCheck,
     title: "YouTube MCN & Content ID",
     badge: "Protection",
     description:
@@ -75,7 +55,6 @@ const services = [
     ],
   },
   {
-    icon: Disc,
     title: "Physical & Merchandise",
     badge: "D2C",
     description:
@@ -90,58 +69,27 @@ const services = [
 
 export function ServicesGrid() {
   return (
-    <section id="services-grid" className="py-24 px-6 lg:px-8 bg-background">
-      <div className="max-w-[1400px] mx-auto">
-        <SectionLabel text="What We Provide" />
-
-        <div className="mt-8 mb-16 max-w-3xl">
-          <h2 className="text-3xl md:text-5xl font-display font-medium tracking-tight mb-4">
-            Everything an artist or label needs to scale globally.
-          </h2>
-          <p className="text-muted-foreground text-lg">
-            Choose standalone distribution or tap into our full suite of boutique label and publisher services.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, idx) => {
-            const Icon = service.icon;
-            return (
-              <div
-                key={idx}
-                className="group relative p-8 rounded-3xl bg-muted/20 hover:bg-muted/40 border border-border/80 hover:border-foreground/20 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-foreground text-background flex items-center justify-center shadow-md">
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <span className="text-xs font-mono font-medium px-2.5 py-1 rounded-full bg-foreground/10 text-foreground">
-                      {service.badge}
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl font-display font-medium text-foreground mb-3">
-                    {service.title}
-                  </h3>
-
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                    {service.description}
-                  </p>
-                </div>
-
-                <div className="pt-6 border-t border-border/60 space-y-2.5">
-                  {service.features.map((feat, i) => (
-                    <div key={i} className="flex items-center gap-2 text-xs text-foreground/80">
-                      <span className="w-1.5 h-1.5 rounded-full bg-foreground/60" />
-                      <span>{feat}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+    <section id="services-grid" className="wrap section scroll-mt-20">
+      <div className="grid gap-x-10 gap-y-5 lg:grid-cols-12 lg:items-end">
+        <h2 className="font-display text-display-md lg:col-span-7">
+          Everything an artist or label needs to scale globally.
+        </h2>
+        <p className="max-w-[30rem] text-lead text-bone-soft lg:col-span-4 lg:col-start-9">
+          Choose standalone distribution or tap into our full suite of boutique label and publisher services.
+        </p>
+      </div>
+      <div className="mt-14 lg:mt-20">
+        {services.map((service) => (
+          <article key={service.title} className="grid gap-x-10 gap-y-4 border-t border-line py-8 lg:grid-cols-12 lg:py-11">
+            <h3 className="font-display text-display-sm lg:col-span-4">{service.title}</h3>
+            <p className="max-w-[38rem] text-lg lg:col-span-5">{service.description}</p>
+            <ul className="space-y-2 text-bone-soft lg:col-span-3">
+              {service.features.map((feature) => (
+                <li key={feature}>{feature}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </div>
     </section>
   );

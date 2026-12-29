@@ -1,6 +1,19 @@
-import Link from "next/link";
-import { Album, Plus, Search } from "lucide-react";
-import { Card, PageHeading } from "@/components/dashboard/dashboard-ui";
+import { Action } from "@/components/shared/action";
+import { PageHeading } from "@/components/dashboard/dashboard-ui";
+import { MusicCatalog } from "@/components/dashboard/music-catalog";
 
-const catalog = [["Himalayan Echoes","Single","Sep 18, 2026","Live","92,841"],["Midnight in Kathmandu","EP · 5 tracks","Aug 02, 2026","Live","61,402"],["Above the Clouds","Single","Oct 11, 2026","In review","—"],["Golden Prayer Flags","Album · 9 tracks","Mar 14, 2026","Live","214,092"]];
-export default function MusicPage(){return <><PageHeading eyebrow="Your catalog" title="Music" description="Manage releases, delivery, metadata, and tracks from one place." action={<Link href="/dashboard/releases/new" className="flex h-12 items-center gap-2 rounded-full bg-[#DD9B3F] px-5 text-sm font-medium text-black"><Plus className="size-4"/>New release</Link>}/><Card className="mt-9 overflow-hidden"><div className="flex flex-col gap-4 border-b border-white/10 p-5 sm:flex-row sm:items-center sm:justify-between"><div className="relative"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/30"/><input placeholder="Search your music" className="h-11 rounded-xl border border-white/10 bg-white/[.03] pl-10 pr-4 outline-none focus:border-[#DD9B3F]"/></div><div className="flex gap-2">{["All","Live","In review","Drafts"].map((x,i)=><button key={x} className={`rounded-full px-4 py-2 text-xs ${i===0?"bg-white text-black":"border border-white/10 text-white/45"}`}>{x}</button>)}</div></div>{catalog.map(([title,type,date,status,streams])=><div key={title} className="grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-white/10 p-5 last:border-0 md:grid-cols-[auto_1.5fr_1fr_1fr_1fr]"><span className="flex size-14 items-center justify-center rounded-lg bg-gradient-to-br from-[#DD9B3F]/40 to-black"><Album className="size-5"/></span><div><b className="text-sm font-medium">{title}</b><p className="text-xs text-white/35">{type}</p></div><span className="hidden text-sm text-white/40 md:block">{date}</span><span className="hidden text-sm text-white/40 md:block">{streams} streams</span><span className={`rounded-full px-3 py-1 text-xs ${status==="Live"?"bg-emerald-400/10 text-emerald-300":"bg-[#DD9B3F]/10 text-[#DD9B3F]"}`}>{status}</span></div>)}</Card></>}
+export default async function MusicPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
+  const { q } = await searchParams;
+  const query = typeof q === "string" ? q : "";
+  return (
+    <>
+      <PageHeading
+        eyebrow="Your catalog"
+        title="Music"
+        description="Manage releases, delivery, metadata, and tracks from one place."
+        action={<Action href="/dashboard/releases/new" className="w-fit">New release</Action>}
+      />
+      <MusicCatalog key={query} initialQuery={query} />
+    </>
+  );
+}

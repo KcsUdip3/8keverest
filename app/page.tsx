@@ -1,33 +1,34 @@
-import { Navigation } from "@/components/landing/navigation";
-import { HeroSection } from "@/components/landing/hero-section";
-import { FeaturesSection } from "@/components/landing/features-section";
-import { HowItWorksSection } from "@/components/landing/how-it-works-section";
-import { InfrastructureSection } from "@/components/landing/infrastructure-section";
-import { MetricsSection } from "@/components/landing/metrics-section";
-import { IntegrationsSection } from "@/components/landing/integrations-section";
-import { ArtistsSection } from "@/components/landing/artists-section";
-import { DevelopersSection } from "@/components/landing/developers-section";
-import { TestimonialsSection } from "@/components/landing/testimonials-section";
-import { PricingSection } from "@/components/landing/pricing-section";
-import { CtaSection } from "@/components/landing/cta-section";
-import { FooterSection } from "@/components/landing/footer-section";
+import { Artists } from "@/components/home/artists";
+import { Hero } from "@/components/home/hero";
+import { Offer } from "@/components/home/offer";
+import { Pricing } from "@/components/home/pricing";
+import { Quotes } from "@/components/home/quotes";
+import { Steps } from "@/components/home/steps";
+import { Stores } from "@/components/home/stores";
+import { Support } from "@/components/home/support";
+import { CtaBanner } from "@/components/shared/cta-banner";
+import { SiteShell } from "@/components/shared/site-shell";
+import { site } from "@/lib/site";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-x-hidden">
-      <Navigation />
-      <HeroSection />
-      <FeaturesSection />
-      <HowItWorksSection />
-      <InfrastructureSection />
-      <MetricsSection />
-      <IntegrationsSection />
-      <ArtistsSection />
-      <DevelopersSection />
-      <TestimonialsSection />
-      <PricingSection />
-      <CtaSection />
-      <FooterSection />
-    </main>
+    <SiteShell>
+      <Hero />
+      <Artists />
+      <Offer />
+      <Steps />
+      <Support />
+      <Stores />
+      <Quotes />
+      <Pricing />
+      <CtaBanner
+        heading="Let’s make music work."
+        subtext="Open an account and upload your first release, or write to us and tell us what you are working on."
+        primaryCtaText="Create an account"
+        primaryCtaHref="/signup"
+        secondaryCtaText="Email the team"
+        secondaryCtaHref={`mailto:${site.email}`}
+      />
+    </SiteShell>
   );
 }

@@ -1,34 +1,20 @@
-/**
- * platforms/platforms-tech-features.tsx
- *
- * Technical DSP capabilities:
- * - Dolby Atmos / Spatial Audio
- * - Apple Digital Masters
- * - Musixmatch Synced Lyrics
- * - Spotify Canvas & Pre-Save
- */
-
-import { Sparkles, Music, Mic2, Smartphone, Volume2 } from "lucide-react";
-import { SectionLabel } from "@/components/shared/section-label";
+import Image from "next/image";
+import realtime from "@/public/images/realtime.jpeg";
 
 const techSpecs = [
   {
-    icon: Volume2,
     title: "Dolby Atmos & Spatial Audio",
     desc: "Submit immersive multi-channel ADM BWF files for Apple Music, Amazon Music, and TIDAL spatial listening experiences.",
   },
   {
-    icon: Music,
     title: "Apple Digital Masters (ADM)",
     desc: "Maintain highest audio fidelity with accredited Apple Digital Masters delivery standards.",
   },
   {
-    icon: Mic2,
     title: "Synced Lyrics & Musixmatch",
     desc: "Synchronize word-by-word lyrics across Instagram Stories, Spotify, and Apple Music player interfaces.",
   },
   {
-    icon: Smartphone,
     title: "Spotify Canvas & Short Videos",
     desc: "Deliver 9:16 looping vertical video visuals directly to your Spotify song player screens.",
   },
@@ -36,42 +22,28 @@ const techSpecs = [
 
 export function PlatformsTechFeatures() {
   return (
-    <section className="py-24 px-6 lg:px-8 bg-background border-t border-border">
-      <div className="max-w-[1400px] mx-auto">
-        <SectionLabel text="Next-Gen Audio Formats" />
-
-        <div className="mt-8 mb-16 max-w-3xl">
-          <h2 className="text-3xl md:text-5xl font-display font-medium tracking-tight mb-4">
-            Built for modern listening formats & social features.
+    <section>
+      <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[1374/446]">
+        <Image src={realtime} alt="" fill sizes="100vw" className="engraving drift object-cover" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_top,var(--ground),transparent_35%,transparent_75%,var(--ground))]" />
+      </div>
+      <div className="wrap section-tight pb-24 lg:pb-36">
+        <div className="grid gap-x-10 gap-y-5 lg:grid-cols-12 lg:items-end">
+          <h2 className="font-display text-display-md lg:col-span-7">
+            Built for modern listening formats &amp; social features.
           </h2>
-          <p className="text-muted-foreground text-lg">
+          <p className="max-w-[32rem] text-lead text-bone-soft lg:col-span-4 lg:col-start-9">
             We support all advanced audio technologies and interactive visual enhancements required by leading DSPs today.
           </p>
         </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {techSpecs.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={idx}
-                className="p-8 rounded-3xl bg-muted/20 hover:bg-muted/40 border border-border/80 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-foreground text-background flex items-center justify-center mb-6 shadow-sm">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-lg font-display font-medium text-foreground mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <dl className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {techSpecs.map((spec) => (
+            <div key={spec.title}>
+              <dt className="text-xl leading-snug font-semibold">{spec.title}</dt>
+              <dd className="mt-3 text-bone-soft">{spec.desc}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

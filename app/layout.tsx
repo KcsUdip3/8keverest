@@ -1,27 +1,23 @@
 import React from "react";
-import type { Metadata } from 'next';
-import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Instrument_Sans } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
+import { site } from '@/lib/site';
 import './globals.css';
 
 const instrumentSans = Instrument_Sans({
-  subsets: ["latin"],
-  variable: '--font-instrument'
+  subsets: ['latin'],
+  axes: ['wdth'],
+  variable: '--font-instrument',
 });
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  variable: '--font-instrument-serif'
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: '--font-jetbrains'
-});
+export const viewport: Viewport = {
+  themeColor: '#0b0908',
+  colorScheme: 'dark',
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://8keverest.com'),
+  metadataBase: new URL('https://www.8keverest.com'),
   title: {
     default: '8K Everest - Global Music Distribution & Artist Services',
     template: '%s | 8K Everest',
@@ -44,7 +40,7 @@ export const metadata: Metadata = {
     'music publishing',
     'sync licensing',
   ],
-  authors: [{ name: '8K Everest Motion Pictures (P) Ltd.', url: 'https://8keverest.com' }],
+  authors: [{ name: '8K Everest Motion Pictures (P) Ltd.', url: 'https://www.8keverest.com' }],
   creator: '8K Everest',
   publisher: '8K Everest Motion Pictures (P) Ltd.',
   formatDetection: {
@@ -52,34 +48,20 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  icons: {
-    icon: '/8k-everest-logo.jpeg',
-    shortcut: '/8k-everest-logo.jpeg',
-    apple: '/8k-everest-logo.jpeg',
-  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://8keverest.com',
+    url: 'https://www.8keverest.com',
     siteName: '8K Everest',
     title: '8K Everest - Global Music Distribution & Artist Services',
     description:
       'Distribute your music to 150+ digital streaming platforms worldwide. Keep 100% of your earnings with transparent monthly payouts.',
-    images: [
-      {
-        url: '/8k-everest-logo.jpeg',
-        width: 1200,
-        height: 1200,
-        alt: '8K Everest - Global Music Distribution',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: '8K Everest - Global Music Distribution & Artist Services',
     description:
       'Distribute your music to 150+ platforms worldwide. Keep 100% of your royalties with 8K Everest.',
-    images: ['/8k-everest-logo.jpeg'],
   },
   robots: {
     index: true,
@@ -93,16 +75,18 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://8keverest.com',
+    canonical: 'https://www.8keverest.com',
   },
 };
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: '8K Everest',
-  url: 'https://8keverest.com',
-  logo: 'https://8keverest.com/8k-everest-logo.jpeg',
+  name: site.name,
+  legalName: site.legalName,
+  email: site.email,
+  url: 'https://www.8keverest.com',
+  logo: 'https://www.8keverest.com/8k-everest-logo.jpeg',
   description:
     'Global music distribution and artist services for independent artists, record labels, and producers worldwide.',
   sameAs: [
@@ -124,14 +108,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={instrumentSans.variable}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+      <body className="font-sans antialiased">
+        <a
+          href="#main"
+          className="fixed left-4 top-4 z-[100] -translate-y-24 bg-ember px-5 py-3 font-medium text-ink focus:translate-y-0"
+        >
+          Skip to content
+        </a>
         {children}
         <Analytics />
       </body>

@@ -1,24 +1,20 @@
-/**
- * platforms/index.tsx
- *
- * Component-based architecture for the /platforms route:
- * 1. PlatformsHero - Worldwide DSP coverage hero
- * 2. PlatformsDirectory - Filterable directory of 20+ store partners
- * 3. PlatformsDeliveryMatrix - Real turnaround time SLA matrix
- * 4. PlatformsTechFeatures - Dolby Atmos, Spatial Audio, Lyrics & Canvas support
- * 5. CtaBanner - Call to action banner
- */
-
-import { PlatformsHero } from "./platforms-hero";
+import { PageHero } from "@/components/shared/page-hero";
+import { CtaBanner } from "@/components/shared/cta-banner";
+import support from "@/public/images/support.jpeg";
 import { PlatformsDirectory } from "./platforms-directory";
 import { PlatformsDeliveryMatrix } from "./platforms-delivery-matrix";
 import { PlatformsTechFeatures } from "./platforms-tech-features";
-import { CtaBanner } from "@/components/shared/cta-banner";
 
 export function PlatformsPageContent() {
   return (
     <>
-      <PlatformsHero />
+      <PageHero
+        lines={["Direct connections to", "150+ digital stores."]}
+        description="Reach fans wherever they listen. We deliver direct DDEX XML audio feeds to Spotify, Apple Music, TikTok, Amazon, YouTube Music, and hundreds of regional platforms worldwide."
+        image={support}
+        primary={{ label: "Explore platform directory", href: "#directory" }}
+        secondary={{ label: "Delivery times", href: "#delivery" }}
+      />
       <PlatformsDirectory />
       <PlatformsDeliveryMatrix />
       <PlatformsTechFeatures />

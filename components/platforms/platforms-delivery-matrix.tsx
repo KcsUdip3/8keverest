@@ -1,12 +1,3 @@
-/**
- * platforms/platforms-delivery-matrix.tsx
- *
- * Live delivery matrix showcasing turnaround speeds across primary DSPs.
- */
-
-import { Clock, Zap, ShieldCheck, RefreshCw } from "lucide-react";
-import { SectionLabel } from "@/components/shared/section-label";
-
 const deliveryItems = [
   { name: "Spotify", time: "24 – 48 Hours", status: "Instant DDEX", note: "Spotify for Artists syncs instantly" },
   { name: "Apple Music & iTunes", time: "24 – 48 Hours", status: "Instant DDEX", note: "Lossless ALAC / Spatial Audio supported" },
@@ -20,40 +11,38 @@ const deliveryItems = [
 
 export function PlatformsDeliveryMatrix() {
   return (
-    <section id="delivery" className="py-24 px-6 lg:px-8 bg-muted/20 border-t border-border">
-      <div className="max-w-[1200px] mx-auto">
-        <SectionLabel text="Delivery Performance" />
-
-        <div className="mt-8 mb-16 text-center max-w-2xl mx-auto">
-          <h2 className="text-3xl md:text-5xl font-display font-medium tracking-tight mb-4">
-            Estimated Ingestion Turnaround
-          </h2>
-          <p className="text-muted-foreground text-lg">
+    <section id="delivery" className="scroll-mt-20 bg-surface">
+      <div className="wrap section grid gap-x-10 gap-y-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <h2 className="font-display text-display-md">Estimated Ingestion Turnaround</h2>
+          <p className="mt-5 max-w-[30rem] text-lead text-bone-soft">
             Our automated DDEX ingestion pipelines ensure industry-leading delivery speeds to all major DSPs.
           </p>
         </div>
-
-        <div className="grid md:grid-cols-2 gap-4">
-          {deliveryItems.map((item, idx) => (
-            <div
-              key={idx}
-              className="p-5 rounded-2xl bg-card border border-border/80 flex items-center justify-between"
-            >
-              <div>
-                <h4 className="font-display font-medium text-foreground text-base mb-1">{item.name}</h4>
-                <p className="text-xs text-muted-foreground">{item.note}</p>
-              </div>
-
-              <div className="text-right">
-                <span className="text-sm font-mono font-bold text-foreground block">{item.time}</span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  {item.status}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+        <table className="w-full border-collapse text-left lg:col-span-8">
+          <caption className="sr-only">Estimated delivery time by platform</caption>
+          <thead className="sr-only sm:not-sr-only">
+            <tr className="text-bone-soft">
+              <th scope="col" className="pb-3 font-normal">Platform</th>
+              <th scope="col" className="pb-3 font-normal">Time</th>
+              <th scope="col" className="hidden pb-3 font-normal md:table-cell">Delivery</th>
+            </tr>
+          </thead>
+          <tbody>
+            {deliveryItems.map((item) => (
+              <tr key={item.name} className="border-t border-line-strong align-baseline">
+                <th scope="row" className="py-5 pr-4 font-normal">
+                  <span className="block text-lg font-semibold">{item.name}</span>
+                  <span className="text-bone-soft">{item.note}</span>
+                </th>
+                <td className="font-display py-5 pr-4 text-display-sm whitespace-nowrap text-ember">
+                  {item.time.replace(" Hours", "").replace(" – ", "–")} <span className="text-lg text-bone">hours</span>
+                </td>
+                <td className="hidden py-5 text-bone-soft md:table-cell">{item.status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </section>
   );

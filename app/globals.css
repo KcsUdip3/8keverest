@@ -3,46 +3,92 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Design tokens. Documented in DESIGN_SYSTEM.md. */
 :root {
-  --background: oklch(0.06 0.008 260);
-  --foreground: oklch(0.94 0.005 90);
-  --card: oklch(0.09 0.008 260);
-  --card-foreground: oklch(0.94 0.005 90);
-  --popover: oklch(0.09 0.008 260);
-  --popover-foreground: oklch(0.94 0.005 90);
-  --primary: oklch(0.94 0.005 90);
-  --primary-foreground: oklch(0.06 0.008 260);
-  --secondary: oklch(0.12 0.008 260);
-  --secondary-foreground: oklch(0.94 0.005 90);
-  --muted: oklch(0.12 0.008 260);
-  --muted-foreground: oklch(0.55 0.015 90);
-  --accent: oklch(0.14 0.01 260);
-  --accent-foreground: oklch(0.94 0.005 90);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.94 0.005 90);
-  --border: oklch(0.18 0.008 260);
-  --input: oklch(0.14 0.008 260);
-  --ring: oklch(0.94 0.005 90);
-  --chart-1: oklch(0.94 0.005 90);
-  --chart-2: oklch(0.72 0.01 90);
-  --chart-3: oklch(0.52 0.015 90);
-  --chart-4: oklch(0.35 0.01 90);
-  --chart-5: oklch(0.20 0.008 90);
-  --radius: 0.25rem;
-  --sidebar: oklch(0.06 0.008 260);
-  --sidebar-foreground: oklch(0.94 0.005 90);
-  --sidebar-primary: oklch(0.94 0.005 90);
-  --sidebar-primary-foreground: oklch(0.06 0.008 260);
-  --sidebar-accent: oklch(0.12 0.008 260);
-  --sidebar-accent-foreground: oklch(0.94 0.005 90);
-  --sidebar-border: oklch(0.18 0.008 260);
-  --sidebar-ring: oklch(0.55 0.015 90);
+  /* Colour: warm black, bone, and the orange from the 8K Everest logo. */
+  --ground: #0b0908;
+  --surface: #151110;
+  --surface-raised: #1f1a18;
+  --bone: #f4eee6;
+  --bone-soft: #bdb3a8;
+  --line: #342c28;
+  --line-strong: #8a7d73;
+  --ember: #f56a25;
+  --ember-bright: #ff8747;
+  --ink: #0b0908;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 900ms;
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --nav-h: 4.5rem;
+
+  /* shadcn/ui contract, mapped to the tokens above */
+  --background: var(--ground);
+  --foreground: var(--bone);
+  --card: var(--surface);
+  --card-foreground: var(--bone);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--bone);
+  --primary: var(--ember);
+  --primary-foreground: var(--ink);
+  --secondary: var(--surface-raised);
+  --secondary-foreground: var(--bone);
+  --muted: var(--surface-raised);
+  --muted-foreground: var(--bone-soft);
+  --accent: var(--surface-raised);
+  --accent-foreground: var(--bone);
+  --destructive: #ff8a7a;
+  --destructive-foreground: var(--ink);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--ember-bright);
+  --chart-1: var(--ember);
+  --chart-2: var(--bone);
+  --chart-3: var(--bone-soft);
+  --chart-4: var(--line-strong);
+  --chart-5: var(--line);
+  --radius: 0.125rem;
+  --sidebar: var(--ground);
+  --sidebar-foreground: var(--bone);
+  --sidebar-primary: var(--ember);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: var(--surface-raised);
+  --sidebar-accent-foreground: var(--bone);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--ember-bright);
 }
 
 @theme inline {
-  --font-sans: var(--font-instrument), 'Instrument Sans', system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), 'JetBrains Mono', monospace;
-  --font-display: var(--font-instrument-serif), 'Instrument Serif', Georgia, serif;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+
+  /* Display sizes. Use with .font-display. */
+  --text-display-xl: clamp(4.25rem, 15.2vw, 17rem);
+  --text-display-xl--line-height: 0.84;
+  --text-display-lg: clamp(3.5rem, 9.5vw, 10rem);
+  --text-display-lg--line-height: 0.93;
+  --text-display-md: clamp(2.75rem, 5.6vw, 5.75rem);
+  --text-display-md--line-height: 0.94;
+  --text-display-sm: clamp(1.875rem, 2.8vw, 2.75rem);
+  --text-display-sm--line-height: 1.02;
+  --text-lead: clamp(1.125rem, 1.35vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-bone: var(--bone);
+  --color-bone-soft: var(--bone-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ember: var(--ember);
+  --color-ember-bright: var(--ember-bright);
+  --color-ink: var(--ink);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -67,10 +113,10 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) * 2);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -79,128 +125,179 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  --ease-out-soft: var(--ease-out);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
+  html {
+    color-scheme: dark;
+    scroll-padding-top: calc(var(--nav-h) + 1.5rem);
+  }
+
   body {
     @apply bg-background text-foreground;
   }
-  html {
-    scroll-behavior: smooth;
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--ember);
+    color: var(--ink);
   }
 }
 
-@layer utilities {
+@layer components {
+  /* One family, two widths: condensed for display, normal for reading. */
   .font-display {
-    font-family: var(--font-display);
-  }
-  
-  .text-stroke {
-    -webkit-text-stroke: 1.5px currentColor;
-    -webkit-text-fill-color: transparent;
-  }
-  
-  .marquee {
-    animation: marquee 30s linear infinite;
-  }
-  
-  .marquee-reverse {
-    animation: marquee-reverse 25s linear infinite;
+    font-family: var(--font-instrument), 'Arial Narrow', sans-serif;
+    font-stretch: 75%;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+  .wrap {
+    width: 100%;
+    max-width: 105rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
   }
-  
-  @keyframes marquee-reverse {
-    0% { transform: translateX(-50%); }
-    100% { transform: translateX(0); }
+
+  /* Section spacing: loose for chapters, tight for related content. */
+  .section {
+    padding-block: clamp(5rem, 11vw, 11rem);
   }
-  
-  .line-reveal {
-    clip-path: inset(0 100% 0 0);
-    animation: line-reveal 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+
+  .section-tight {
+    padding-block: clamp(3.5rem, 6vw, 6rem);
   }
-  
-  @keyframes line-reveal {
-    to { clip-path: inset(0 0 0 0); }
+
+  /* Orange field: focus rings must flip to ink to stay visible. */
+  .field-ember {
+    --ring: var(--ink);
+    background: var(--ember);
+    color: var(--ink);
   }
-  
-  .hover-lift {
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+    text-decoration-color: var(--line-strong);
+    transition: text-decoration-color var(--dur-fast), color var(--dur-fast);
   }
-  
-  .hover-lift:hover {
-    transform: translateY(-4px);
+
+  .link:hover {
+    text-decoration-color: currentColor;
   }
-  
-  .letter-spin {
-    display: inline-block;
-    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* The engravings sit on pure black; screen blending drops it into the ground. */
+  .engraving {
+    mix-blend-mode: screen;
   }
-  
-  .letter-spin:hover {
-    transform: rotateY(360deg);
+
+  .control {
+    width: 100%;
+    min-height: 3.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: var(--bone);
+    transition: border-color var(--dur-fast);
   }
-  
-  .animate-char-in {
-    animation: char-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    opacity: 0;
-    transform: translateY(60%);
+
+  .control::placeholder {
+    color: var(--bone-soft);
   }
-  
-  @keyframes char-in {
-    0% {
-      opacity: 0;
-      transform: translateY(60%);
+
+  .control:hover {
+    border-color: var(--bone-soft);
+  }
+}
+
+/* Motion is opt-in: content is complete and visible without any of this. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal-image {
+      animation: reveal-image linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
     }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
+
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
     }
   }
 
-  .noise-overlay {
-    position: relative;
+  .title-in {
+    animation: title-in var(--dur-slow) var(--ease-out) both;
   }
-  
-  .noise-overlay::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-    opacity: 0.03;
-    pointer-events: none;
-    z-index: 1;
-  }
-  
-  .how-it-works-bg {
-    background-color: oklch(0.10 0.008 260);
-  }
+}
 
-  .word-gradient {
-    background: linear-gradient(
-      45deg,
-      #DD9B3F 0%,
-      #f1c27d 25%,
-      #b87322 50%,
-      #f5d7a5 75%,
-      #DD9B3F 100%
-    );
-    background-size: 300% 300%;
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: gradient-shift 1.5s ease infinite;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
+}
 
-  @keyframes gradient-shift {
-    0%   { background-position: 0% 50%; }
-    50%  { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+@keyframes reveal-image {
+  from {
+    clip-path: inset(0 0 18% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes title-in {
+  from {
+    transform: translateY(0.12em);
+    opacity: 0.001;
+  }
+  to {
+    transform: none;
+    opacity: 1;
   }
 }

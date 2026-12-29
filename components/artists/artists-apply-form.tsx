@@ -1,142 +1,88 @@
-/**
- * artists/artists-apply-form.tsx
- *
- * Artist application form for Label Services & Distribution onboarding.
- */
-
 "use client";
 
 import { useState } from "react";
-import { Send, CheckCircle2, Music, User, Mail, Link2 } from "lucide-react";
-import { SectionLabel } from "@/components/shared/section-label";
-import { Button } from "@/components/ui/button";
+import { actionClass } from "@/components/shared/action";
+import { site } from "@/lib/site";
 
+const serviceTypes = [
+  { value: "Self-Distributed", label: "Self-Distribution (100% Royalties)" },
+  { value: "Label Services", label: "Label Services (A&R, Marketing & Pitching)" },
+  { value: "Sync Licensing", label: "Sync Licensing & Publishing" },
+];
+
+/**
+ * There is no submission endpoint yet, so the form writes an email in the
+ * visitor's own mail app instead of claiming that a message was received.
+ */
 export function ArtistsApplyForm() {
-  const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    artistName: "",
-    email: "",
-    serviceType: "Self-Distributed",
-    demoLink: "",
-    genre: "Pop / R&B",
-  });
+  const [mailto, setMailto] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const field = (name: string) => String(data.get(name) ?? "").trim();
+    const body = [
+      `Artist or band name: ${field("artistName")}`,
+      `Email: ${field("email")}`,
+      `Interested in: ${field("serviceType")}`,
+      `Music link: ${field("demoLink") || "Not provided"}`,
+    ].join("\r\n");
+    const href = `mailto:${site.email}?subject=${encodeURIComponent(`Roster application: ${field("artistName")}`)}&body=${encodeURIComponent(body)}`;
+    setMailto(href);
+    window.location.href = href;
+  }
 
   return (
-    <section id="apply" className="py-24 px-6 lg:px-8 bg-background border-t border-border">
-      <div className="max-w-[1000px] mx-auto">
-        <SectionLabel text="Artist Application" />
+    <section id="apply" className="wrap section grid scroll-mt-20 gap-x-10 gap-y-12 lg:grid-cols-12">
+      <div className="lg:col-span-5">
+        <h2 className="font-display text-display-md">Join the 8K Everest Roster</h2>
+        <p className="mt-5 max-w-[32rem] text-lead text-bone-soft">
+          Submit your profile or unreleased demo to be considered for our Label Services program or start self-distributing
+          immediately.
+        </p>
+        <p className="mt-8">
+          Prefer to write directly?{" "}
+          <a href={`mailto:${site.email}`} className="link inline-flex min-h-11 items-center">{site.email}</a>
+        </p>
+      </div>
 
-        <div className="mt-8 mb-12 text-center max-w-2xl mx-auto">
-          <h2 className="text-3xl md:text-5xl font-display font-medium tracking-tight mb-4">
-            Join the 8K Everest Roster
-          </h2>
-          <p className="text-muted-foreground text-lg">
-            Submit your profile or unreleased demo to be considered for our Label Services program or start self-distributing immediately.
+      <form onSubmit={handleSubmit} className="grid gap-6 lg:col-span-6 lg:col-start-7">
+        <div>
+          <label htmlFor="artistName" className="mb-2 block font-medium">Artist or band name</label>
+          <input id="artistName" name="artistName" required autoComplete="organization" className="control" />
+        </div>
+        <div>
+          <label htmlFor="email" className="mb-2 block font-medium">Email address</label>
+          <input id="email" name="email" type="email" required autoComplete="email" className="control" />
+        </div>
+        <div>
+          <label htmlFor="serviceType" className="mb-2 block font-medium">Service you are interested in</label>
+          <select id="serviceType" name="serviceType" defaultValue="Self-Distributed" className="control">
+            {serviceTypes.map((type) => (
+              <option key={type.value} value={type.value}>{type.label}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="demoLink" className="mb-2 block font-medium">Link to your music (optional)</label>
+          <input id="demoLink" name="demoLink" type="url" inputMode="url" aria-describedby="demoLink-hint" className="control" />
+          <p id="demoLink-hint" className="mt-2 text-bone-soft">
+            A Spotify artist page or private SoundCloud link, starting with https://
           </p>
         </div>
-
-        <div className="p-8 md:p-12 rounded-3xl bg-muted/20 border border-border shadow-sm">
-          {submitted ? (
-            <div className="text-center py-12 space-y-4">
-              <CheckCircle2 className="w-16 h-16 text-emerald-500 mx-auto" />
-              <h3 className="text-2xl font-display font-medium text-foreground">Application Received!</h3>
-              <p className="text-muted-foreground max-w-md mx-auto text-sm">
-                Thank you, <span className="font-semibold text-foreground">{formData.artistName}</span>. Our A&R and onboarding team will review your submission and get back to you within 24–48 hours.
-              </p>
-              <Button
-                onClick={() => setSubmitted(false)}
-                variant="outline"
-                className="rounded-full mt-4"
-              >
-                Submit another request
-              </Button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">
-                    Artist / Band / Label Name *
-                  </label>
-                  <div className="relative">
-                    <User className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      required
-                      type="text"
-                      placeholder="e.g. Maya Sound"
-                      value={formData.artistName}
-                      onChange={(e) => setFormData({ ...formData, artistName: e.target.value })}
-                      className="w-full bg-background border border-border rounded-xl pl-10 pr-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-foreground/20"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">
-                    Contact Email *
-                  </label>
-                  <div className="relative">
-                    <Mail className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      required
-                      type="email"
-                      placeholder="artist@example.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full bg-background border border-border rounded-xl pl-10 pr-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-foreground/20"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">
-                    Interest Tier *
-                  </label>
-                  <select
-                    value={formData.serviceType}
-                    onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
-                    className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20"
-                  >
-                    <option value="Self-Distributed">Self-Distribution (100% Royalties)</option>
-                    <option value="Label Services">Label Services (A&R, Marketing & Pitching)</option>
-                    <option value="Sync Licensing">Sync Licensing & Publishing</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">
-                    Spotify / SoundCloud / Demo Link *
-                  </label>
-                  <div className="relative">
-                    <Link2 className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      required
-                      type="url"
-                      placeholder="https://spotify.com/artist/... or private SoundCloud"
-                      value={formData.demoLink}
-                      onChange={(e) => setFormData({ ...formData, demoLink: e.target.value })}
-                      className="w-full bg-background border border-border rounded-xl pl-10 pr-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-foreground/20"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-2">
-                <Button type="submit" size="lg" className="w-full rounded-full bg-foreground text-background hover:bg-foreground/90 font-medium">
-                  Submit Application
-                </Button>
-              </div>
-            </form>
-          )}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <button type="submit" className={actionClass("primary")}>Write application email</button>
+          <p className="text-bone-soft">Opens your email app with these details filled in.</p>
         </div>
-      </div>
+        <p role="status" className={mailto ? "border-l-2 border-ember pl-4" : "sr-only"}>
+          {mailto && (
+            <>
+              Your email is ready. Press send in your email app to apply. If nothing opened,{" "}
+              <a href={mailto} className="link">open it again</a> or write to {site.email}.
+            </>
+          )}
+        </p>
+      </form>
     </section>
   );
 }

@@ -1,19 +1,7 @@
-/**
- * platforms/platforms-directory.tsx
- *
- * Categorized interactive DSP directory allowing users to filter by:
- * - All
- * - Global Streaming
- * - Social & Short Form
- * - Regional Powerhouses
- * - Audiophile & Lossless
- */
-
 "use client";
 
 import { useState } from "react";
-import { Globe, Music2, Share2, Radio, Headphones, Check } from "lucide-react";
-import { SectionLabel } from "@/components/shared/section-label";
+import { FilterBar } from "@/components/shared/filter-bar";
 
 const categories = [
   { id: "all", label: "All Platforms" },
@@ -47,78 +35,33 @@ const dspList = [
 ];
 
 export function PlatformsDirectory() {
-  const [activeCat, setActiveCat] = useState("all");
-
-  const filteredDSPs = activeCat === "all"
-    ? dspList
-    : dspList.filter((item) => item.category === activeCat);
+  const [active, setActive] = useState("all");
+  const visible = active === "all" ? dspList : dspList.filter((dsp) => dsp.category === active);
 
   return (
-    <section id="directory" className="py-24 px-6 lg:px-8 bg-background">
-      <div className="max-w-[1400px] mx-auto">
-        <SectionLabel text="Digital Store Directory" />
-
-        <div className="mt-8 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <h2 className="text-3xl md:text-5xl font-display font-medium tracking-tight mb-4">
-              Supported Streaming Platforms & Digital Outlets
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl">
-              Filter by category to explore where your audio and video assets will be delivered.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCat(cat.id)}
-                className={`px-4 py-2 rounded-full text-xs font-medium transition-all ${
-                  activeCat === cat.id
-                    ? "bg-foreground text-background shadow-sm"
-                    : "bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground border border-border"
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredDSPs.map((dsp, idx) => (
-            <div
-              key={idx}
-              className="p-6 rounded-3xl bg-muted/20 hover:bg-muted/40 border border-border/80 hover:border-foreground/20 transition-all flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-display font-medium text-lg text-foreground">
-                    {dsp.name}
-                  </h3>
-                  <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-foreground/10 text-foreground">
-                    {dsp.popularity}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-4">
-                  <Globe className="w-3.5 h-3.5" />
-                  <span>{dsp.region}</span>
-                </div>
-
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  {dsp.features}
-                </p>
-              </div>
-
-              <div className="pt-4 mt-6 border-t border-border/50 flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-medium">
-                <Check className="w-3.5 h-3.5" />
-                <span>Automatic DDEX Ingestion</span>
-              </div>
-            </div>
-          ))}
-        </div>
+    <section id="directory" className="wrap section scroll-mt-20">
+      <div className="grid gap-x-10 gap-y-5 lg:grid-cols-12 lg:items-end">
+        <h2 className="font-display text-display-md lg:col-span-7">Supported Streaming Platforms &amp; Digital Outlets</h2>
+        <p className="max-w-[30rem] text-lead text-bone-soft lg:col-span-4 lg:col-start-9">
+          Filter by category to explore where your audio and video assets will be delivered.
+        </p>
       </div>
+      <FilterBar
+        label="Platform category"
+        options={categories}
+        value={active}
+        onChange={setActive}
+        status={`${visible.length} ${visible.length === 1 ? "platform" : "platforms"} shown`}
+      />
+      <ul className="mt-4">
+        {visible.map((dsp) => (
+          <li key={dsp.name} className="grid gap-x-10 gap-y-1 border-t border-line py-5 md:grid-cols-12 md:items-baseline">
+            <h3 className="font-display text-display-sm md:col-span-5">{dsp.name}</h3>
+            <p className="text-bone md:col-span-3">{dsp.region}</p>
+            <p className="text-bone-soft md:col-span-4">{dsp.features}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

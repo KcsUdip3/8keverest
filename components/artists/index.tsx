@@ -1,24 +1,24 @@
-/**
- * artists/index.tsx
- *
- * Component-based architecture for the /artists route:
- * 1. ArtistsHero - Himalayan & global sound roster hero
- * 2. ArtistsRoster - Interactive artist cards with filter tags (Achurjya Borpatra, Anxmus, Brijesh Shrestha, Santosh Sunar, Sushant Khatri)
- * 3. ArtistsSpotlight - Highlighting chart success & milestone quotes
- * 4. ArtistsApplyForm - Onboarding and submission form for artists & labels
- * 5. CtaBanner - Call to action banner
- */
-
-import { ArtistsHero } from "./artists-hero";
+import { PageHero } from "@/components/shared/page-hero";
+import { CtaBanner } from "@/components/shared/cta-banner";
+import { artists } from "@/lib/artists";
 import { ArtistsRoster } from "./artists-roster";
 import { ArtistsSpotlight } from "./artists-spotlight";
 import { ArtistsApplyForm } from "./artists-apply-form";
-import { CtaBanner } from "@/components/shared/cta-banner";
+
+const lead = artists.find((artist) => artist.name.startsWith("Sushant")) ?? artists[0];
 
 export function ArtistsPageContent() {
   return (
     <>
-      <ArtistsHero />
+      <PageHero
+        lines={["The sound of the", "Himalayas & beyond."]}
+        description="Home to trailblazing independent artists, chart-topping producers, and genre-defying visionaries taking Nepali and South Asian music to global audiences."
+        treatment="photo"
+        image={lead.image}
+        imageAlt={`Portrait of ${lead.name}`}
+        primary={{ label: "View artist roster", href: "#roster" }}
+        secondary={{ label: "Join the roster", href: "#apply" }}
+      />
       <ArtistsRoster />
       <ArtistsSpotlight />
       <ArtistsApplyForm />

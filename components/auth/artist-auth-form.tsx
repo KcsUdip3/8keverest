@@ -4,7 +4,10 @@ import { FormEvent, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Mail, Phone } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
+import { actionClass } from "@/components/shared/action";
+import { site } from "@/lib/site";
+import footerArt from "@/public/images/footer.jpeg";
 
 type AuthMode = "login" | "signup";
 type CredentialMode = "email" | "phone";
@@ -38,115 +41,113 @@ export function ArtistAuthForm({ mode }: { mode: AuthMode }) {
   };
 
   return (
-    <main className="min-h-screen bg-[#070706] text-white lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(560px,1.1fr)]">
-      <section className="relative hidden min-h-screen overflow-hidden border-r border-white/10 lg:flex lg:flex-col lg:justify-between">
-        <Image src="/images/footer.jpeg" alt="" fill priority className="object-cover object-center opacity-60" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/35 to-black" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent" />
-
-        <Link href="/" className="relative z-10 m-10 flex w-fit items-center gap-3">
-          <span className="relative size-10 overflow-hidden rounded-full border border-white/20 bg-white">
-            <Image src="/8k-everest-logo.jpeg" alt="8K Everest" fill className="object-cover" />
-          </span>
-          <span className="text-xl tracking-tight">8K EVEREST</span>
-        </Link>
-
-        <div className="relative z-10 max-w-xl p-10 xl:p-16">
-          <span className="mb-6 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em] text-[#DD9B3F]">
-            <span className="h-px w-10 bg-[#DD9B3F]" /> Artist portal
-          </span>
-          <h1 className="font-display text-6xl leading-[0.92] xl:text-8xl">
+    <main className="min-h-screen bg-ground text-bone lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(33rem,0.9fr)]">
+      <section className="relative isolate hidden overflow-hidden lg:block">
+        <div className="sticky top-0 flex h-screen flex-col justify-end p-[var(--gutter)]">
+          <Image src={footerArt} alt="" fill priority sizes="55vw" className="engraving -z-10 object-cover" />
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--ground)_12%,transparent_75%)]" />
+          <p className="font-display text-display-md">
             Your music.
             <br />
-            <span className="text-white/45">Your momentum.</span>
-          </h1>
-          <p className="mt-7 max-w-md text-lg leading-relaxed text-white/55">
+            Your momentum.
+          </p>
+          <p className="mt-6 max-w-md text-lead text-bone-soft">
             Release worldwide, follow every stream, and keep your career moving from one clear dashboard.
           </p>
-          <div className="mt-12 flex gap-10 border-t border-white/15 pt-6 text-sm text-white/45">
-            <span><b className="block text-2xl font-normal text-white">150+</b> platforms</span>
-            <span><b className="block text-2xl font-normal text-white">100%</b> royalties</span>
-            <span><b className="block text-2xl font-normal text-white">24/7</b> insights</span>
-          </div>
         </div>
       </section>
 
-      <section className="flex min-h-screen items-center justify-center px-6 py-10 sm:px-10 lg:px-16">
-        <div className="w-full max-w-[520px]">
-          <div className="mb-12 flex items-center justify-between lg:hidden">
-            <Link href="/" className="flex items-center gap-3">
-              <span className="relative size-9 overflow-hidden rounded-full bg-white">
-                <Image src="/8k-everest-logo.jpeg" alt="8K Everest" fill className="object-cover" />
-              </span>
-              <span className="text-lg">8K EVEREST</span>
-            </Link>
-          </div>
-
-          <Link href="/" className="mb-10 hidden w-fit items-center gap-2 text-sm text-white/45 transition-colors hover:text-white lg:flex">
-            <ArrowLeft className="size-4" /> Back to website
+      <section className="flex min-h-screen flex-col px-[var(--gutter)] py-6 lg:border-l lg:border-line lg:px-16">
+        <div className="flex items-center justify-between">
+          <Link href="/" className="flex min-h-11 items-center gap-3 font-semibold">
+            <Image src="/8k-everest-mark.png" alt="" width={40} height={40} className="size-10 rounded-full bg-white" />
+            8K Everest
           </Link>
+          <Link href="/" className="link flex min-h-11 items-center text-sm">Back to website</Link>
+        </div>
 
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#DD9B3F]">
-            {isSignup ? "Create artist account" : "Welcome back"}
-          </p>
-          <h2 className="font-display text-5xl tracking-tight sm:text-6xl">
-            {isSignup ? "Start your next release." : "Sign in to your music."}
-          </h2>
-          <p className="mt-4 text-white/50">
+        <div className="m-auto w-full max-w-[30rem] py-12">
+          <h1 className="font-display text-display-sm">{isSignup ? "Start your next release." : "Sign in to your music."}</h1>
+          <p className="mt-4 text-bone-soft">
             {isSignup ? "Already have an account?" : "New to 8K Everest?"}{" "}
-            <Link href={isSignup ? "/login" : "/signup"} className="text-white underline decoration-[#DD9B3F] underline-offset-4">
+            <Link href={isSignup ? "/login" : "/signup"} className="link inline-block py-2 text-bone">
               {isSignup ? "Log in" : "Create an account"}
             </Link>
           </p>
 
-          <button onClick={completeDemoLogin} className="mt-9 flex h-14 w-full items-center justify-center gap-3 rounded-full border border-white/15 bg-white text-sm font-medium text-black transition hover:bg-white/90">
+          <p className="mt-6 border-l-2 border-ember pl-4 text-sm text-bone-soft">
+            Demo mode: any non-empty email, phone number, and password will work. Please don&apos;t use a real password.
+          </p>
+
+          <button type="button" disabled={isSubmitting} onClick={completeDemoLogin} className="mt-8 flex min-h-13 w-full items-center justify-center gap-3 rounded-sm bg-bone px-6 font-medium text-ink transition-colors hover:bg-white disabled:opacity-60">
             <GoogleIcon /> Continue with Google
           </button>
 
-          <div className="my-7 flex items-center gap-4 text-xs uppercase tracking-[0.18em] text-white/25">
-            <span className="h-px flex-1 bg-white/10" /> or continue with <span className="h-px flex-1 bg-white/10" />
+          <div className="my-7 flex items-center gap-4 text-sm text-bone-soft">
+            <span className="h-px flex-1 bg-line" /> or continue with <span className="h-px flex-1 bg-line" />
           </div>
 
-          <div className="mb-6 grid grid-cols-2 rounded-full border border-white/10 bg-white/[0.03] p-1">
+          <div role="group" aria-label="Sign in method" className="mb-6 grid grid-cols-2">
             {(["email", "phone"] as const).map((item) => (
-              <button key={item} type="button" onClick={() => setCredentialMode(item)} className={`flex h-10 items-center justify-center gap-2 rounded-full text-sm capitalize transition ${credentialMode === item ? "bg-[#DD9B3F] text-black" : "text-white/45 hover:text-white"}`}>
-                {item === "email" ? <Mail className="size-4" /> : <Phone className="size-4" />} {item}
+              <button
+                key={item}
+                type="button"
+                aria-pressed={credentialMode === item}
+                onClick={() => setCredentialMode(item)}
+                className={`min-h-11 border-b-2 capitalize transition-colors ${credentialMode === item ? "border-ember text-bone" : "border-line text-bone-soft hover:text-bone"}`}
+              >
+                {item}
               </button>
             ))}
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
             {isSignup && (
-              <label className="block text-sm text-white/70">
+              <label className="block">
                 Artist or label name
-                <input required placeholder="Your artist name" className="mt-2 h-14 w-full rounded-xl border border-white/12 bg-white/[0.03] px-4 text-white outline-none transition placeholder:text-white/25 focus:border-[#DD9B3F]" />
+                <input required name="name" autoComplete="organization" placeholder="Your artist name" className="control mt-2" />
               </label>
             )}
-            <label className="block text-sm text-white/70">
+            <label key={credentialMode} className="block">
               {credentialMode === "email" ? "Email address" : "Phone number"}
-              <input required type={credentialMode === "email" ? "email" : "tel"} placeholder={credentialMode === "email" ? "artist@example.com" : "+977 98XXXXXXXX"} className="mt-2 h-14 w-full rounded-xl border border-white/12 bg-white/[0.03] px-4 text-white outline-none transition placeholder:text-white/25 focus:border-[#DD9B3F]" />
+              <input
+                required
+                name={credentialMode}
+                type={credentialMode === "email" ? "email" : "tel"}
+                autoComplete={credentialMode === "email" ? "email" : "tel"}
+                placeholder={credentialMode === "email" ? "artist@example.com" : "+977 98XXXXXXXX"}
+                className="control mt-2"
+              />
             </label>
-            <label className="block text-sm text-white/70">
-              Password
-              <span className="relative mt-2 block">
-                <input required minLength={1} type={showPassword ? "text" : "password"} placeholder={isSignup ? "Create a password" : "Enter any password"} className="h-14 w-full rounded-xl border border-white/12 bg-white/[0.03] px-4 pr-12 text-white outline-none transition placeholder:text-white/25 focus:border-[#DD9B3F]" />
-                <button type="button" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? "Hide password" : "Show password"} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/35 hover:text-white">
-                  {showPassword ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
+            <div>
+              <label htmlFor="password">Password</label>
+              <div className="relative mt-2">
+                <input
+                  required
+                  id="password"
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete={isSignup ? "new-password" : "current-password"}
+                  placeholder={isSignup ? "Create a password" : "Enter any password"}
+                  className="control"
+                  style={{ paddingRight: "3.5rem" }}
+                />
+                <button type="button" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? "Hide password" : "Show password"} className="absolute top-1/2 right-1 flex size-11 -translate-y-1/2 items-center justify-center text-bone-soft hover:text-bone">
+                  {showPassword ? <EyeOff aria-hidden="true" className="size-5" /> : <Eye aria-hidden="true" className="size-5" />}
                 </button>
-              </span>
-            </label>
+              </div>
+            </div>
 
-            {!isSignup && <div className="flex justify-end"><button type="button" className="text-sm text-white/45 hover:text-white">Forgot password?</button></div>}
+            {!isSignup && (
+              <a href={`mailto:${site.email}?subject=${encodeURIComponent("Password help")}`} className="link inline-flex min-h-11 items-center text-sm">
+                Forgot password?
+              </a>
+            )}
 
-            <button disabled={isSubmitting} className="group flex h-14 w-full items-center justify-center gap-2 rounded-full bg-[#DD9B3F] font-medium text-black transition hover:bg-[#e8ae5e] disabled:opacity-60">
+            <button type="submit" disabled={isSubmitting} className={actionClass("primary", "w-full disabled:opacity-60")}>
               {isSubmitting ? "Opening dashboard…" : isSignup ? "Create account" : "Log in"}
-              {!isSubmitting && <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />}
             </button>
           </form>
-
-          <p className="mt-7 text-center text-xs leading-relaxed text-white/30">
-            Demo mode: any non-empty email, phone number, and password will work.
-          </p>
         </div>
       </section>
     </main>

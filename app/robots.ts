@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://8keverest.com/sitemap.xml',
+    sitemap: 'https://www.8keverest.com/sitemap.xml',
   };
 }

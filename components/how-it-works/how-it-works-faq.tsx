@@ -1,16 +1,3 @@
-/**
- * how-it-works/how-it-works-faq.tsx
- *
- * Frequently Asked Questions accordion covering music distribution,
- * release lead times, royalties, and metadata standards.
- */
-
-"use client";
-
-import { useState } from "react";
-import { ChevronDown } from "lucide-react";
-import { SectionLabel } from "@/components/shared/section-label";
-
 const faqs = [
   {
     q: "How long does it take for my music to go live on Spotify and Apple Music?",
@@ -38,56 +25,34 @@ const faqs = [
   },
 ];
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+};
+
 export function HowItWorksFaq() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const toggle = (idx: number) => {
-    setOpenIndex(openIndex === idx ? null : idx);
-  };
-
   return (
-    <section id="faq" className="py-24 px-6 lg:px-8 bg-muted/20 border-t border-border">
-      <div className="max-w-[1000px] mx-auto">
-        <div className="text-center mb-16">
-          <SectionLabel text="Got Questions?" />
-          <h2 className="text-3xl md:text-5xl font-display font-medium tracking-tight mt-4 mb-4">
-            Frequently Asked Questions
-          </h2>
-          <p className="text-muted-foreground text-lg">
-            Everything you need to know about publishing and monetizing your catalog.
-          </p>
-        </div>
-
-        <div className="space-y-4">
-          {faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={idx}
-                className="border border-border/80 rounded-2xl overflow-hidden bg-card transition-all"
-              >
-                <button
-                  onClick={() => toggle(idx)}
-                  className="w-full flex items-center justify-between p-6 text-left hover:bg-muted/40 transition-colors"
-                >
-                  <span className="font-display font-medium text-lg text-foreground pr-4">
-                    {faq.q}
-                  </span>
-                  <ChevronDown
-                    className={`w-5 h-5 text-muted-foreground shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180 text-foreground" : ""
-                    }`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="px-6 pb-6 pt-2 text-muted-foreground text-base leading-relaxed border-t border-border/40">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+    <section id="faq" className="wrap section scroll-mt-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <h2 className="font-display text-display-lg">Frequently Asked Questions</h2>
+      <p className="mt-5 max-w-[36rem] text-lead text-bone-soft">
+        Everything you need to know about publishing and monetizing your catalog.
+      </p>
+      <div className="mt-14 border-b border-line lg:ml-[33.333%]">
+        {faqs.map((faq, index) => (
+          <details key={faq.q} open={index === 0} className="group border-t border-line">
+            <summary className="flex min-h-11 cursor-pointer list-none items-baseline justify-between gap-6 py-6 text-xl font-semibold transition-colors hover:text-ember [&::-webkit-details-marker]:hidden">
+              {faq.q}
+              <span aria-hidden="true" className="font-display shrink-0 text-3xl leading-none text-ember transition-transform duration-200 group-open:rotate-45">+</span>
+            </summary>
+            <p className="max-w-[42rem] pb-8 text-lg text-bone-soft">{faq.a}</p>
+          </details>
+        ))}
       </div>
     </section>
   );

@@ -1,24 +1,20 @@
-/**
- * how-it-works/index.tsx
- *
- * Component-based architecture for the /how-it-works route:
- * 1. HowItWorksHero - Header with overview metrics
- * 2. HowItWorksTimeline - 5-stage interactive release breakdown
- * 3. HowItWorksChecklist - Interactive pre-release asset readiness checker
- * 4. HowItWorksFaq - Complete FAQ accordion
- * 5. CtaBanner - Call to action banner
- */
-
-import { HowItWorksHero } from "./how-it-works-hero";
+import { PageHero } from "@/components/shared/page-hero";
+import { CtaBanner } from "@/components/shared/cta-banner";
+import process from "@/public/images/how-it-works.jpeg";
 import { HowItWorksTimeline } from "./how-it-works-timeline";
 import { HowItWorksChecklist } from "./how-it-works-checklist";
 import { HowItWorksFaq } from "./how-it-works-faq";
-import { CtaBanner } from "@/components/shared/cta-banner";
 
 export function HowItWorksPageContent() {
   return (
     <>
-      <HowItWorksHero />
+      <PageHero
+        lines={["From studio recording", "to global listeners."]}
+        description="Learn how 8K Everest processes, quality-checks, and distributes your master audio files to 150+ digital streaming platforms in 5 simple steps."
+        image={process}
+        primary={{ label: "Create free account", href: "/signup" }}
+        secondary={{ label: "View FAQ", href: "#faq" }}
+      />
       <HowItWorksTimeline />
       <HowItWorksChecklist />
       <HowItWorksFaq />
@@ -26,7 +22,7 @@ export function HowItWorksPageContent() {
         heading="Ready to start your release?"
         subtext="Upload your tracks today and deliver to Spotify, Apple Music, and 150+ stores in days."
         primaryCtaText="Get started now"
-        primaryCtaHref="#"
+        primaryCtaHref="/signup"
       />
     </>
   );

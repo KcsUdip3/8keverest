@@ -1,16 +1,3 @@
-/**
- * distribution/dist-process.tsx
- *
- * 4-step release process displayed as a dark horizontal card row.
- * Each card shows a step number, title, and description.
- * Hover highlights an individual card with a border lift.
- */
-
-"use client";
-
-import { useState } from "react";
-import { SectionLabel } from "@/components/shared/section-label";
-
 const steps = [
   {
     number: "01",
@@ -35,44 +22,24 @@ const steps = [
 ];
 
 export function DistProcess() {
-  const [hovered, setHovered] = useState<number | null>(null);
-
   return (
-    <section className="py-24 lg:py-32 bg-[oklch(0.09_0.01_260)] text-white">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        <div className="mb-20">
-          <SectionLabel text="The process" dark />
-          <h2 className="text-6xl md:text-7xl lg:text-[100px] font-display tracking-tight leading-[0.9]">
-            Four steps.
-            <br />
-            <span className="text-white/30">One release.</span>
-          </h2>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {steps.map((step, i) => (
-            <div
-              key={step.number}
-              onMouseEnter={() => setHovered(i)}
-              onMouseLeave={() => setHovered(null)}
-              className={`border p-8 transition-all duration-400 ${
-                hovered === i
-                  ? "border-[#DD9B3F]/60 bg-white/[0.04] -translate-y-1"
-                  : "border-white/10"
-              }`}
+    <section className="bg-surface">
+      <div className="wrap section">
+        <h2 className="font-display text-display-lg">Four steps.</h2>
+        <ol className="mt-12 lg:mt-20">
+          {steps.map((step, index) => (
+            <li
+              key={step.title}
+              className="grid gap-x-10 gap-y-3 border-t border-line-strong py-7 lg:grid-cols-12 lg:items-baseline lg:py-9"
             >
-              <span
-                className={`text-5xl font-display mb-8 block transition-colors duration-300 ${
-                  hovered === i ? "text-[#DD9B3F]" : "text-white/20"
-                }`}
-              >
-                {step.number}
-              </span>
-              <h3 className="text-2xl font-display mb-4">{step.title}</h3>
-              <p className="text-white/50 leading-relaxed text-sm">{step.desc}</p>
-            </div>
+              <h3 className="font-display text-display-md lg:col-span-7">
+                <span className="mr-4 text-ember">{index + 1}</span>
+                {step.title}
+              </h3>
+              <p className="max-w-[34rem] text-lead text-bone-soft lg:col-span-5">{step.desc}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
